@@ -1,10 +1,4 @@
-import {
-  useContext,
-  useState,
-  createContext,
-  useEffect,
-  useEffectEvent,
-} from 'react';
+import { useContext, useState, createContext, useEffect } from 'react';
 
 const UserContext = createContext({});
 
