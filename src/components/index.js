@@ -1,5 +1,4 @@
 export * from './Button';
-s;
 export * from './CardProduct';
 export * from './CartButton';
 export * from './CategoriesCarousel';
