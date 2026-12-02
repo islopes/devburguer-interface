@@ -8,21 +8,26 @@ export const CartProvider = ({ children }) => {
   const putProductInCart = (product) => {
     const cartIndex = cartProducts.findIndex((prd) => prd.id === product.id);
 
-    let newProductsInCart;
+    let newProductsInCart = [];
     if (cartIndex >= 0) {
-      newProductsInCart = cartProducts.map((prd, index) =>
-        index === cartIndex ? { ...prd, quantity: prd.quantity + 1 } : prd,
-      );
+      newProductsInCart = cartProducts;
+
+      newProductsInCart[cartIndex].quantity =
+        newProductsInCart[cartIndex].quantity + 1;
+
+      setCartProducts(newProductsInCart);
     } else {
-      newProductsInCart = [...cartProducts, { ...product, quantity: 1 }];
+      product.quantity = 1;
+      newProductsInCart = [...cartProducts, product];
+      setCartProducts(newProductsInCart);
     }
 
-    setCartProducts(newProductsInCart);
     updateLocalStorage(newProductsInCart);
   };
 
   const clearCart = () => {
     setCartProducts([]);
+
     updateLocalStorage([]);
   };
 
