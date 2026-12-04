@@ -1,6 +1,7 @@
-import Logo from '../../assets/logo-Cart.svg';
-import { CartItems } from '../../components/CartItems';
+
+import { CartItems,CartResume} from '../../components';
 import { Banner, Container, Content, Title } from './styles';
+import Logo from '../../assets/logo.svg';
 
 export function Cart() {
   return (
@@ -11,7 +12,7 @@ export function Cart() {
       <Title>Checkout - Pedido </Title>
       <Content>
         <CartItems />
-        {/* <CartResume /> */}
+          <CartResume/> 
       </Content>
     </Container>
   );
