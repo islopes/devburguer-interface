@@ -1,3 +1,10 @@
+import { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
+import { useNavigate } from 'react-router-dom';
+
+import { useCart} from '../../hooks/CartContext'
+import {api} from '../../services/api'
+import {formtPrice} from  '../../utils/formatPrice'
 
 import { Button } from "../Button";
 import { Container } from "./styles";
@@ -5,26 +12,68 @@ import { Container } from "./styles";
 
 
 
-export function CartResume() {
-    return (
 
+export function CartResume() {
+    const [finalPrice, setFinalPrice] = useState(0);
+    const [deliveryTax] = useState(500);
+
+    const navigate =useNavigate();
+
+    const {cartProducts, clearCart} = useCart()
+
+    useEffect(() => {
+        const sumAllItems = cartProducts.reduce((acc, current ) => {
+            return current.price * current.quantity + acc;
+        }, 0);
+
+        setFinalPrice(sumAllItems)
+    }, [cartProducts])
+
+    const submitOrder = async () => {
+            const products = cartProducts.map((product) => {
+        return {id: product.id, quantity: product.quantity}; 
+
+
+    });
+        try {
+              const { status } = await api.post( '/orders', {products},{
+                  validateStatus: () => true,
+                },
+              );
+        
+              if (status === 200 || status === 201) {
+                setTimeout(() => {
+                  navigate('/');
+                }, 2000);
+                clearCart();
+                toast.success('Pedido realizado com Sucesso!');
+              } else if (status === 409) {
+                toast.error('Falha ao realizar o seu pedido');
+              } else {
+                throw new Error();
+              }
+            } catch {
+              toast.error('Falha no sistema! Tente novamente');
+            }
+        }
+    return (
     <div>
         <Container>  
             <div className="Container-top">
                 <h2 className="title">Resumo do pedido</h2>
                 <p className="items">Itens</p>
-                <p className="items-price">R$ 20,00</p>
+                <p className="items-price">{formtPrice(finalPrice)}</p>
                 <p className="delivery-tax">Taxa de Entrega</p>
-                <p className="delivery-tax-price">R$ 5,00</p>
+                <p className="delivery-tax-price">{formtPrice(finalPrice + deliveryTax)}</p>
              </div>
             <div className="Container-bottom">
                   <p>Total</p>
-                  <p>R$ 25</p>
+                  <p>{formtPrice(finalPrice + deliveryTax)}</p>
             </div>
 
   
         </Container>
-          <Button>Finalizar pedido</Button>
+          <Button onClick={submitOrder}>Finalizar pedido</Button>
     </div>
 
     )

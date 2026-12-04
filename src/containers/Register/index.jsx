@@ -1,5 +1,5 @@
 import Logo from '../../assets/Logo.svg';
-import { Button } from '../../components/button';
+import { Button } from '../../components/Button';
 import * as yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';

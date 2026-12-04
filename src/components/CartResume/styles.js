@@ -13,7 +13,7 @@ export const Container = styled.div`
 
     .Container-top {
         display: grid;
-        grid-gap: 10px 50%;
+        grid-gap: 10px 30%;
         grid-template-areas:
 
             "title title"
@@ -58,6 +58,9 @@ export const Container = styled.div`
         font-size: 20px;
         font-weight: 700;
         padding: 20px;
+        margin-left: 3px;
+        margin-right: 30px;
+    
 
             *{
         color: #484848;
