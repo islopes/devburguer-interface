@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const Container = styled.div`
-    background-color: #ffffff;
+    background-color: ${(props) => props.theme.white};
     border-radius: 20px;
     flex-direction: column;
     margin-bottom: 20px;  
@@ -26,7 +26,7 @@ export const Container = styled.div`
                 font-weight: 700;
                 margin-bottom: 20px;
                 background-color: #484848;
-                color: #ffffff;
+                color: ${(props) => props.theme.white};
                 width: 100%;
                 padding: 15px;
                 text-align: center;

@@ -37,7 +37,7 @@ export const RightContainer = styled.div`
   max-width: 50%;
 
   p {
-    color: #fff;
+    color: ${(props) => props.theme.white};
     font-size: bold;
     font-weight: 700;
     font-family: 'Poppins', sans-serif;
@@ -53,7 +53,7 @@ export const RightContainer = styled.div`
 export const Title = styled.h2`
   font-family: 'Road Rage', sans-serif;
   font-size: 40px;
-  color: #9758a6;
+  color: ${(props) => props.theme.darkGray};
 `;
 
 export const Form = styled.form`
@@ -63,7 +63,7 @@ export const Form = styled.form`
   padding: 20px;
   width: 100%;
   max-width: 400px;
-  color: #fff;
+  color: ${(props) => props.theme.white};
 
   input {
     width: 100%;
@@ -91,5 +91,5 @@ export const InputContainer = styled.div`
 
 export const Link = styled(ReactLink)`
   text-decoration: none;
-  color: #fff;
+  color: ${(props) => props.theme.white};
 `;

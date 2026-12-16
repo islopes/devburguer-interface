@@ -7,7 +7,7 @@ export const Container = styled.div`
   gap: 40px;
   padding: 20px;
   border-radius: 20px;
-  background-color: #ffffff;
+  background-color: ${(props) => props.theme.white};
   cursor: grab;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
   position: relative;

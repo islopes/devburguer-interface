@@ -5,15 +5,15 @@ export const ContainerButton = styled.button`
   height: 52px;
   border: none;
   border-radius: 5px;
-  background-color: #9758a6;
+  background-color: ${(props) => props.theme.purple};
   font-family: 'Road Rage', sans-serif;
   font-size: 40px;
-  color: #fff;
+  color: ${(props) => props.theme.white};
   cursor: pointer;
 
   &:hover {
-    background-color: #6f357c;
-    border: 1px solid #9758a6;
+    background-color: ${(props) => props.theme.secondDarkPurple};
+    border: 1px solid ${(props) => props.theme.darkGray};
     transition: 0.3s;
   }
 `;

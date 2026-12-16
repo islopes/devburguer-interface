@@ -13,7 +13,7 @@ export const Tr = styled.tr``;
 export const Th = styled.th`
   padding: 16px;
   text-align: left;
-  color: #ffffff;
+  color: ${(props) => props.theme.white};
   background-color: #484848;
   border-bottom: 1px solid #cdcdcd;
 

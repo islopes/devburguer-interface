@@ -29,14 +29,14 @@ export const Banner = styled.div`
     font-family: 'Road Rage';
     font-size: 80px;
     line-height: 60px;
-    color: #ffffff;
+    color: ${(props) => props.theme.white};
     position: absolute;
     right: 20%;
     top: 30%;
 
     span {
       display: block;
-      color: #fff;
+      color: ${(props) => props.theme.white};
       font-size: 20px;
     }
   }

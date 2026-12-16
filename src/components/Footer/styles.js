@@ -11,6 +11,6 @@ export const Container = styled.div`
   p {
     font-size: 14px;
     font-weight: lighter;
-    color: #fff;
+    color: ${(props) => props.theme.white};
   }
 `;
