@@ -11,6 +11,7 @@ export const Container = styled.div`
   cursor: grab;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
   position: relative;
+  width: 100%;
 
   div {
     width: 100%;

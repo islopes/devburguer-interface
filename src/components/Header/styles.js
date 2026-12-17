@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import { Link } from 'react-router-dom';
 
 export const Container = styled.div`
-  background-color: ${(props) => props.theme.mainBlack};
+  background-color: ${(props) => props.theme.black};
   width: 100%;
   height: 72px;
   padding: 0 56px;

@@ -6,7 +6,7 @@ import { Link as ReactLink } from 'react-router-dom';
 export const Container = styled.div`
   display: flex;
   height: 100vh;
-  width: 100vw;
+  width: 100%;
 `;
 
 export const LeftContainer = styled.div`
