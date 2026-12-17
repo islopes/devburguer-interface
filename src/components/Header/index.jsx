@@ -23,6 +23,8 @@ export function Header() {
   function logoutUser() {
     logout();
     navigate('/login');
+
+    console.log(logout)
   }
 
   return (
@@ -46,7 +48,7 @@ export function Header() {
               <p>
                 Olá, <span>{userInfo.name}</span>
               </p>
-              <Logout onAuxClick={logoutUser}>Sair</Logout>
+              <Logout onClick={logoutUser}>Sair</Logout>
             </div>
           </Profile>
           <LinkContainer>

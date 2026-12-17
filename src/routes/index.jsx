@@ -1,8 +1,9 @@
 import { Route, Routes } from 'react-router-dom';
 
 
-import { Login, Register, Home, Menu, Cart, Checkout, CompletePayment } from '../containers';
+import { Login, Register, Home, Menu, Cart, Checkout, CompletePayment, Admin } from '../containers';
 import { UserLayout } from '../layouts/UserLayout';
+import { AdminLayout } from '../layouts/AdminLayout';
 
 export function Router() {
   return (
@@ -15,6 +16,13 @@ export function Router() {
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/complete" element={<CompletePayment />} />
       </Route>
+
+      <Route path='/admin' element={<AdminLayout />}>
+        <Route path='/admin/home' element={<Admin />} />
+      </Route>
+
+
+
       <Route path="/login" element={<Login />} />
       <Route path="/cadastro" element={<Register />} />
 
