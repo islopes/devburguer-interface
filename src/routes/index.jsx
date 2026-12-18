@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 
 
-import { Login, Register, Home, Menu, Cart, Checkout, CompletePayment, Admin } from '../containers';
+import { Login, Register, Home, Menu, Cart, Checkout, CompletePayment, Orders, NewProduct, EditProduct, Products } from '../containers';
 import { UserLayout } from '../layouts/UserLayout';
 import { AdminLayout } from '../layouts/AdminLayout';
 
@@ -18,7 +18,10 @@ export function Router() {
       </Route>
 
       <Route path='/admin' element={<AdminLayout />}>
-        <Route path='/admin/home' element={<Admin />} />
+        <Route path='/admin/pedidos' element={<Orders />} />
+        <Route path='/admin/novo-produto' element={<NewProduct />} />
+        <Route path='/admin/editar-produto' element={<EditProduct />} />
+        <Route path='/admin/produto' element={<Products />} />
       </Route>
 
 
