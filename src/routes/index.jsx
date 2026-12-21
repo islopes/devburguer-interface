@@ -21,7 +21,7 @@ export function Router() {
         <Route path='/admin/pedidos' element={<Orders />} />
         <Route path='/admin/novo-produto' element={<NewProduct />} />
         <Route path='/admin/editar-produto' element={<EditProduct />} />
-        <Route path='/admin/produto' element={<Products />} />
+        <Route path='/admin/produtos' element={<Products />} />
       </Route>
 
 
