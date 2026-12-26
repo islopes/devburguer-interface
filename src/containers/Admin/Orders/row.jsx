@@ -11,6 +11,7 @@ import Typography from '@mui/material/Typography';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import { useId, useState } from 'react';
+import { formartDate } from '../../../utils/formateDate';
 
 export function Row(props) {
     const { row } = props;
@@ -35,7 +36,7 @@ export function Row(props) {
                     {row.orderId}
                 </TableCell>
                 <TableCell>{row.name}</TableCell>
-                <TableCell >{row.date}</TableCell>
+                <TableCell >{formartDate(row.date)}</TableCell>
                 <TableCell >{row.status}</TableCell>
             </TableRow>
             <TableRow id={detailsId} aria-hidden={!open ? true : undefined}>
