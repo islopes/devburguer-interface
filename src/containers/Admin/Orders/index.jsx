@@ -12,11 +12,6 @@ import { Row } from './row';
 import { useEffect, useState } from 'react';
 
 
-
-
-
-
-
 export function Orders() {
     const [orders, setOrders] = useState([])
     const [rows, setRows] = useState([])
@@ -42,7 +37,7 @@ export function Orders() {
     function createData(order) {
         return {
             name: order.user.name,
-            orderId: order.id,
+            orderId: order._id,
             date: order.createdAt,
             status: order.status,
             products: order.products,
