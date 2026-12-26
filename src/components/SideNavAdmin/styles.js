@@ -34,9 +34,7 @@ export const NavLink = styled(Link)`
     background-color: ${(props) => (props.$isActive ? props.theme.purple : "transparet")};
 
 
-    &:hover {
-      
-    }
+
 
 `;
 
