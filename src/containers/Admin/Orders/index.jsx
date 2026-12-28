@@ -18,7 +18,7 @@ export function Orders() {
     const [orders, setOrders] = useState([])
     const [filteredOrders, setfilteredOrders] = useState([])
     const [rows, setRows] = useState([])
-    const [activeStatus, setactiveStatus] = useState([])
+    const [activeStatus, setactiveStatus] = useState(0)
 
 
     useEffect(() => {
@@ -69,6 +69,22 @@ export function Orders() {
 
         setactiveStatus(status.id);
     }
+
+    useEffect(() => {
+        if (activeStatus === 0) {
+            setfilteredOrders(orders);
+        } else {
+            const statusIndex = orderStatusOptions.findIndex(
+                (item) => item.id === activeStatus,
+            );
+
+            const newFilteredOrders = orders.filter(
+                (order) => order.status === orderStatusOptions[statusIndex].value,
+            );
+
+            setfilteredOrders(newFilteredOrders);
+        }
+    }, [orders]);
 
     return (
         <>
