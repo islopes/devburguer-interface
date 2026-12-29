@@ -107,9 +107,9 @@ export function Orders() {
                     <TableHead>
                         <TableRow>
                             <TableCell />
-                            <TableCell >Pedido</TableCell>
-                            <TableCell >Cliente</TableCell>
-                            <TableCell >Data do pedido</TableCell>
+                            <TableCell >Pedidos</TableCell>
+                            <TableCell >Clientes</TableCell>
+                            <TableCell >Data dos pedidos</TableCell>
                             <TableCell >Status</TableCell>
                         </TableRow>
                     </TableHead>
